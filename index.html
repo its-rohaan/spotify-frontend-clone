@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papaya Music</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+<style>
+   
+</style>
+</head>
+<body>
+
+    <div class="top-header">
+      <div class="logo">
+        <img src="image.png" alt="" srcset="" >
+      </div>
+        <div class="search-container">
+            <input type="text" placeholder="Search songs..." onkeyup="searchSongs()">
+        </div>
+        <div class="but">
+          <button type="button" class="btn"> Explore Premium</button>
+        </div>
+    </div>
+
+    <div class="main">
+      <div class="sidebar" id="sidebar">
+        <div class="toggle-btn" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </div>
+
+        <div class="sidebar-scrollable">
+          <ul>
+            <li><a href="#"><img src="ahmed saad.jpg" alt="" /><span>Ahmed Saad</span></a></li>
+            <li><a href="#"><img src="arijit.jpg" alt="" /><span>Arijit Singh</span></a></li>
+            <li><a href="#"><img src="Diljit-Singh-Dosanjh.jpg" alt="" /><span>Diljit singh </span></a></li>
+            <li><a href="#"><img src="atif aslam.jpg" alt="" /><span>Atif Aslam</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="middle">
+        <div class="results" id="results"></div>
+        <div class="player-box" id="playerBox">
+          <button class="close-btn" onclick="closePlayer()">×</button>
+          <audio id="player" controls></audio>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <h3>Right Panel</h3>
+      </div>
+    </div>
+
+    <script>
+      function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("active");
+      }
+
+      const songs = [
+        { name: "Blinding Lights", artist: "The Weeknd", file: "song.mp3" },
+        {name: "o sahib", artist: "Adnan Dhool", file: "o sahib.mp3"},
+        {name: "gehra hua", artist: "Arijit Singh", file: "Gehra hua.mp3"}
+      ];
+
+      function searchSongs() {
+        let input = document.querySelector("input").value.toLowerCase();
+        let results = document.getElementById("results");
+        let playerBox = document.getElementById("playerBox");
+        let player = document.getElementById("player");
+
+        results.innerHTML = "";
+
+        if (input === "") {
+          player.pause();
+          player.src = "";
+          playerBox.style.display = "none";
+          return;
+        }
+
+        let filtered = songs.filter(song =>
+          song.name.toLowerCase().includes(input) ||
+          song.artist.toLowerCase().includes(input)
+        );
+
+        filtered.forEach(song => {
+          let div = document.createElement("div");
+          div.classList.add("item");
+          div.innerText = song.name + " - " + song.artist;
+          div.onclick = () => playSong(song.file);
+          results.appendChild(div);
+        });
+      }
+
+      function playSong(file) {
+        let player = document.getElementById("player");
+        let playerBox = document.getElementById("playerBox");
+        player.src = file;
+        playerBox.style.display = "block";
+        player.play();
+      }
+
+      function closePlayer() {
+        let player = document.getElementById("player");
+        let playerBox = document.getElementById("playerBox");
+        player.pause();
+        player.src = "";
+        playerBox.style.display = "none";
+      }
+    </script>
+
+</body>
+</html>
